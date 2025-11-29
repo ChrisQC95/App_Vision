@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#E8F5E9"
+    tools:context=".MainActivity">
+
+    <!-- Tarjeta Principal del Visor de Imagen y Resultado -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardContainer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_margin="24dp"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="10dp"
+        app:layout_constraintBottom_toTopOf="@id/buttonsLayout"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:background="#FFFFFF">
+
+            <!-- Título de la Sección -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#4CAF50"
+                android:padding="12dp"
+                android:text="VISOR DE IMAGEN OFTÁLMICA"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:gravity="center"/>
+
+            <!-- Imagen del Ojo (Placeholder inicial) -->
+            <ImageView
+                android:id="@+id/imgHuella"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:scaleType="centerCrop"
+                android:contentDescription="Imagen del ojo para análisis"
+                android:src="@drawable/ojo_dibujo"
+                android:padding="8dp"/>
+
+            <!-- Etiqueta de Resultado de IA -->
+            <TextView
+                android:id="@+id/lblrespuesta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#E0E0E0"
+                android:padding="12dp"
+                android:text="Resultado: Listo para cargar imagen"
+                android:textColor="#333333"
+                android:textSize="16sp"
+                android:textStyle="italic"
+                android:gravity="center"/>
+
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Contenedor de Botones (Layout Horizontal) -->
+    <LinearLayout
+        android:id="@+id/buttonsLayout"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:paddingBottom="24dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Botón Cargar -->
+        <Button
+            android:id="@+id/btncargar"
+            android:layout_width="wrap_content"
+            android:layout_height="60dp"
+            android:layout_marginEnd="16dp"
+            android:text="CARGAR IMAGEN"
+            android:textSize="16sp"
+            android:backgroundTint="#2E7D32"
+            app:cornerRadius="10dp"
+            android:textColor="#FFFFFF"/>
+
+        <!-- Botón Enviar -->
+        <Button
+            android:id="@+id/btnenviar"
+            android:layout_width="wrap_content"
+            android:layout_height="60dp"
+            android:text="ENVIAR A ANÁLISIS"
+            android:textSize="16sp"
+            android:backgroundTint="#4CAF50"
+            app:cornerRadius="10dp"
+            android:textColor="#FFFFFF"/>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
